@@ -52,6 +52,7 @@
   box-shadow: none;
 }
 .home-choice.hall-choice { background: white; border-color: #e9e5e9 }
+.hall-quicklook-image { position: absolute; width: 1px; height: 1px; opacity: 0 }
 .choice-copy { display: grid; gap: 3px }
 .choice-copy strong { font-size: clamp(14px, 4vw, 18px); font-weight: 650 }
 .choice-copy small { color: #68576b; font-size: 12px; font-weight: 440 }

@@ -3,6 +3,7 @@ const text = document.querySelector('#scan-text');
 const notice = document.querySelector('#entry-error');
 const fallback = document.querySelector('#entry-fallback');
 const hallButton = document.querySelector('#enter-hall');
+const hallQuickLook = document.querySelector('#enter-hall-quicklook');
 const hall = document.querySelector('#ar-hall');
 const hallFallback = document.querySelector('#hall-fallback');
 const caption = document.querySelector('#scan-caption');
@@ -48,7 +49,17 @@ action.addEventListener('click', async () => {
   }
 });
 
-hallButton.disabled = false;
+if (hallQuickLook.relList.supports('ar')) {
+  hallButton.hidden = true;
+  hallQuickLook.hidden = false;
+  hallQuickLook.addEventListener('click',() => {
+    notice.hidden = fallback.hidden = true;
+    hallFallback.textContent = 'گردش تعاملی در طبقات';
+    hallFallback.hidden = false;
+  });
+} else {
+  hallButton.disabled = false;
+}
 hallButton.addEventListener('click',async () => {
   const showAlternative = message => {
     notice.textContent = message;
