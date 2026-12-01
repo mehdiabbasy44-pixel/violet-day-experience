@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #906494; outline-offs
 .portal-panel h1 { font-size: clamp(2.1rem,6vw,4rem); margin: 0; line-height: 1.18; }
 .portal-wordmark { font: .9rem Georgia,serif; color: #654d6c; letter-spacing: .28em; margin: 0; }
 #portal-message { margin: 0 0 .4rem; max-width: 24rem; color: #5b5060; }
-#start-ar, #touch-tour, #place-door, #cross-by-touch {
+#start-ar, #touch-tour, #place-door, #open-entrance, #cross-by-touch {
   min-height: 48px;
   min-width: 10rem;
   border-radius: 100px;
@@ -51,10 +51,15 @@ button:focus-visible, a:focus-visible { outline: 2px solid #906494; outline-offs
   padding: .6rem 1.3rem;
   cursor: pointer;
 }
-#touch-tour, #start-ar, #place-door { color: white; background: #29222d; }
-#start-ar:not([hidden]) + #touch-tour { color: #352c3b; background: #ffffffb0; }
+#touch-tour, #start-ar, #place-door, #open-entrance { color: white; background: #29222d; }
+#start-ar:not([hidden]) ~ #touch-tour { color: #352c3b; background: #ffffffb0; }
+#floor-card { color: #5c3965; text-underline-offset: 3px; }
 #ar-overlay { position: fixed; inset: 0; pointer-events: none; }
 #ar-overlay button, #ar-overlay a { pointer-events: auto; }
+#marker-feed { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; touch-action: none; }
+#marker-feed video { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); }
+#marker-feed canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+#close-ar, .ar-controls { z-index: 2; }
 .ar-controls {
   position: absolute;
   inset: auto 1rem max(1.25rem,env(safe-area-inset-bottom)) 1rem;

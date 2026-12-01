@@ -1,8 +1,7 @@
 import * as THREE from 'three';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 import {createGlasshouse} from './model.mjs';
-import {loadBonsaiTree} from './water-room-bonsai.mjs';
-import {createPackagingTextures} from './packaging.mjs';
+import {loadGlasshouseAssets} from './scene-assets.mjs';
 import {floors,products} from './catalog.mjs';
 import {enterLabel,floorLevel,floorLocation,floorName,productCopy,productName,roomView,t,updateFullscreenLabel} from './language.mjs';
 import {createWalk} from './walk-input.mjs';
@@ -12,7 +11,8 @@ import {createShop} from './shop.mjs';
 
 
 const $=id=>document.getElementById(id),canvas=$('world'),viewer=$('viewer');
-const tour = new URLSearchParams(location.search).has('tour');
+const tourMode = new URLSearchParams(location.search).get('tour');
+const tour = tourMode !== null;
 let startWalking = false;
 const vector=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=THREE.MathUtils.clamp;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),raycaster=new THREE.Raycaster(),pointer=new Map();
@@ -235,7 +235,10 @@ function navigate(id,inside=false,historyChange=true){
   if(historyChange&&(oldId!==id||oldMode!==mode))history.pushState({floor:id,inside:mode==='inside'},'',id===null?location.pathname+location.search:'#floor='+id);
   startWalking = tour && inside && !staticView;
   if(!staticView){
-    if(startWalking && oldMode==='overview'){apply(interiorPose(id));sync();}
+    if(startWalking && oldMode==='overview'){
+      const pose = tourMode==='entrance' && id===0 ? threshold(0,2.52,-.75) : interiorPose(id);
+      apply(pose);sync();
+    }
     else routeTo(id,mode==='inside',oldId,oldMode);
   }
   toggleFloors(false);hideHover();updateUI();updateLocationStatus();
@@ -454,15 +457,7 @@ try{
   const fill=new THREE.DirectionalLight('#dbceff',.53);fill.position.set(7,10,-9);scene.add(fill);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(240,240),new THREE.ShadowMaterial({opacity:.12,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-.58;floor.receiveShadow=true;scene.add(floor);
   await document.fonts.load('500 48px Vazir');
-  const loader=new THREE.TextureLoader();
-  const [plants,blossoms,woodland,bonsaiTree]=await Promise.all([
-    loader.loadAsync('./assets/botanical-cluster-v01.png'),
-    loader.loadAsync('./assets/hydrangea-spray-v06.webp'),
-    loader.loadAsync('./assets/grove-daylight.webp'),
-    loadBonsaiTree()
-  ]);
-  const labels=createPackagingTextures(renderer.capabilities.getMaxAnisotropy());
-  building=createGlasshouse(scene,{plants,blossoms,woodland,labels,bonsaiTree});building.setLanguage?.(document.documentElement.lang);apply(homePose());sync();building.setView(camera,selected,false,renderer);renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;dirty=false;
+  building=createGlasshouse(scene,await loadGlasshouseAssets(renderer));building.setLanguage?.(document.documentElement.lang);apply(homePose());sync();building.setView(camera,selected,false,renderer);renderer.render(scene,camera);renderer.shadowMap.autoUpdate=false;dirty=false;
   document.body.dataset.ready='true';$('loading').setAttribute('aria-hidden','true');updateUI();requestAnimationFrame(tick);const initial=hashLevel()??history.state?.floor??null;if(initial!==null)navigate(initial,insideLocation(),false);shop.restore();
 }catch(error){console.warn('3D view unavailable',error);enableStaticView();}
 export function diagnostics(anchors=false){return {walk:walk.position(),ready:document.body.dataset.ready==='true',mode,selected,frames,metrics:building?.metrics,camera:camera?.position.toArray(),target:target.toArray(),radius,theta,phi,fov:camera?.fov,animation:!!animation,drawCalls:renderer?.info.render.calls,triangles:renderer?.info.render.triangles,glError:renderer?.getContext().getError(),shop:shop.diagnostics(),productIds:products.map(p=>p.id),floorProducts:floors.map(f=>({id:f.id,products:f.products.map(i=>products[i].id)})),productAnchors:anchors?building?.productTargets.flatMap((pick,instance)=>{
