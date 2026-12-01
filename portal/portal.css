@@ -1,0 +1,78 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url("../assets/vazirmatn.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  font-family: Vazirmatn, system-ui, sans-serif;
+  color: #242025;
+  background: #fcfafc;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, a { font: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid #906494; outline-offset: 4px; }
+.portal-panel {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(2.5rem,9vw,6rem) 1.25rem 3rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 24%, #f1e7f2, #fcfafc 57%);
+}
+.portal-back, #close-ar {
+  position: absolute;
+  inset: max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto auto;
+  border: 1px solid #68536e37;
+  border-radius: 50%;
+  background: #ffffffcf;
+  color: #252026;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+}
+.portal-panel h1 { font-size: clamp(2.1rem,6vw,4rem); margin: 0; line-height: 1.18; }
+.portal-wordmark { font: .9rem Georgia,serif; color: #654d6c; letter-spacing: .28em; margin: 0; }
+#portal-message { margin: 0 0 .4rem; max-width: 24rem; color: #5b5060; }
+#start-ar, #touch-tour, #place-door, #cross-by-touch {
+  min-height: 48px;
+  min-width: 10rem;
+  border-radius: 100px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #59446148;
+  text-decoration: none;
+  padding: .6rem 1.3rem;
+  cursor: pointer;
+}
+#touch-tour, #start-ar, #place-door { color: white; background: #29222d; }
+#start-ar:not([hidden]) + #touch-tour { color: #352c3b; background: #ffffffb0; }
+#ar-overlay { position: fixed; inset: 0; pointer-events: none; }
+#ar-overlay button, #ar-overlay a { pointer-events: auto; }
+.ar-controls {
+  position: absolute;
+  inset: auto 1rem max(1.25rem,env(safe-area-inset-bottom)) 1rem;
+  display: grid;
+  justify-items: center;
+  gap: .65rem;
+  text-align: center;
+}
+#ar-status, #cross-by-touch {
+  background: #fffef4d9;
+  color: #251e29;
+  margin: 0;
+  border: 1px solid #ffffff8a;
+  border-radius: 24px;
+  padding: .65rem 1rem;
+  backdrop-filter: blur(7px);
+}
+#place-door:disabled { visibility: hidden; }
+#ar-overlay:fullscreen, #ar-overlay::backdrop { background: transparent; }
+html:has(#ar-overlay:not([hidden])), body:has(#ar-overlay:not([hidden])) { background: transparent; }
+body:has(#ar-overlay:not([hidden])) .portal-panel { visibility: hidden; }

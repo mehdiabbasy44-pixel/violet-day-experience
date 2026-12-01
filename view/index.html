@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>لوسیون بدن هیدراسافت | Violet Day</title>
+  <link rel="icon" href="data:,">
+  <script type="module" src="../vendor/model-viewer.min.js"></script>
+  <style>
+    @font-face {
+      font-family: Vazirmatn;
+      src: url("../assets/vazirmatn.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    :root { background: white; color: #242025; font: 16px Vazirmatn, sans-serif }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0 }
+
+    main {
+      display: grid;
+      align-content: center;
+      gap: 20px;
+      width: min(100%, 540px);
+      min-height: 100svh;
+      margin-inline: auto;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .brand { display: block; color: #674d6e; font: 16px Georgia, serif; letter-spacing: .14em }
+    h1 { margin: 8px 0 0; font-size: clamp(24px, 5.5vw, 32px); font-weight: 650; line-height: 1.5 }
+    model-viewer {
+      display: block;
+      width: 100%;
+      height: clamp(230px, 53vh, 480px);
+      height: clamp(230px, 53svh, 480px);
+      border-radius: 20px;
+      background: radial-gradient(ellipse at 50% 68%, #f5f0f7, #fbf9fc 67%, white);
+      --poster-color: transparent;
+      --progress-bar-color: #b8a5bf;
+      --progress-bar-height: 2px;
+    }
+
+    .controls { display: grid; justify-items: center; gap: 10px }
+    #launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: min(100%, 320px);
+      min-height: 50px;
+      border-radius: 12px;
+      background: #35243e;
+      color: #fff;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    #launch[rel="ar"]::after { content: attr(aria-label) }
+    #launch img { position: absolute; width: 1px; height: 1px; opacity: 0 }
+    :focus-visible { outline: 2px solid #674d6e; outline-offset: 4px }
+    p { margin: 0; color: #615865; font-size: .875rem }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand" lang="en" dir="ltr">Violet Day</span>
+      <h1>لوسیون بدن هیدراسافت</h1>
+    </header>
+    <model-viewer id="model" src="../assets/dapup-lotion.glb" alt="مدل سه‌بعدی بطری لوسیون بدن"
+      camera-controls touch-action="pan-y" camera-orbit="-10deg 81deg auto" shadow-intensity="1.1" exposure="1">
+    </model-viewer>
+    <div class="controls">
+      <a id="launch" hidden aria-label="نمایش مدل"></a>
+      <p id="hint" role="status">برای دیدن زاویه‌های مختلف، بطری را بچرخانید.</p>
+      <noscript><p>برای دیدن مدل سه‌بعدی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+    </div>
+  </main>
+  <script type="module">
+    const model = document.querySelector('#model');
+    const launch = document.querySelector('#launch');
+    const hint = document.querySelector('#hint');
+    const view = new URL('./', location.href);
+    const fallback = new URL('?mode=3d', view);
+
+    if (new URLSearchParams(location.search).get('mode') !== '3d') {
+      if (launch.relList.supports('ar')) {
+        launch.rel = 'ar';
+        launch.href = new URL('../assets/dapup-lotion.usdz', view);
+        const thumbnail = new Image(1, 1);
+        thumbnail.alt = '';
+        thumbnail.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+        launch.append(thumbnail);
+      } else if (/Android/.test(navigator.userAgent) && /Chrome\//.test(navigator.userAgent)) {
+        const glb = new URL(model.getAttribute('src'), view);
+        const scene = new URL('intent://arvr.google.com/scene-viewer/1.0');
+        scene.searchParams.set('file', glb.href);
+        scene.searchParams.set('mode', 'ar_only');
+        scene.hash = 'Intent;scheme=https;package=com.google.ar.core;action=android.intent.action.VIEW;' +
+          'S.browser_fallback_url=' + encodeURIComponent(fallback.href) + ';end;';
+        launch.href = scene.href;
+        launch.textContent = launch.getAttribute('aria-label');
+      }
+
+      launch.hidden = !launch.hasAttribute('href');
+      if (!launch.hidden) hint.hidden = true;
+    }
+
+    model.addEventListener('error', () => {
+      hint.textContent = 'پیش‌نمایش سه‌بعدی بارگیری نشد. صفحه را دوباره باز کنید.';
+      hint.hidden = false;
+    });
+  </script>
+</body>
+</html>

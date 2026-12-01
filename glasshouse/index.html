@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dfd1dc"><title>عمارت ویولت دی | Violet Day</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><link rel="preload" href="assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module" src="app.mjs"></script></head><body>
+<a class="skip" href="#floor-nav">انتخاب طبقه</a><main>
+<section class="stage" aria-label="نمای سه‌بعدی"><canvas id="world" tabindex="0" aria-label="عمارت سه‌بعدی ویولت دی. برای چرخش بکشید. برای دیدن محصول، روی آن بزنید."></canvas><div id="loading" role="status"><i></i><small>در حال آماده‌شدن عمارت</small></div><div id="failure" hidden><picture><source media="(max-aspect-ratio: 4/5)"><img id="static-room" alt=""></picture><p role="status">نمای تصویری عمارت</p><button id="fallback-reference" type="button">دیدن تصویر عمارت</button></div></section>
+<header class="scene-header"><a class="brand" href="./" aria-label="ویولت دی، نمای کل عمارت" lang="en"><span>VIOLET</span><small>DAY</small></a><div class="top-tools"><button class="language-toggle" type="button" data-language-toggle lang="en" aria-label="Switch language to English">EN</button><button id="cart-button" class="glass-button" type="button" aria-label="سبد خرید"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8ZM8 8V6a4 4 0 0 1 8 0v2"/></svg><span class="tool-label">سبد خرید</span><span id="cart-count" hidden>۰</span></button><details class="utility-menu"><summary class="glass-button" aria-label="گزینه‌های بیشتر">···</summary><div class="utility-panel"><button id="expand" type="button">تمام‌صفحه</button><button id="overview" type="button">نمای ورودی عمارت</button><button id="reference" type="button">نمای عمارت</button><button id="interior" type="button">نمای طبقات</button><a class="hall-link" href="../">بازگشت به صفحه اصلی ↗</a></div></details></div></header>
+<h1 class="sr-only" id="title">عمارت ویولت دی</h1>
+<button type="button" id="enter" class="threshold-link" hidden>ورود ←</button>
+<div class="room-actions">
+  <details id="shelf-list" hidden><summary>انتخاب محصول</summary><div id="product-links"></div></details>
+  <button type="button" id="waterside" aria-controls="world" hidden>کنار آب ←</button>
+</div>
+<div class="floor-control"><div id="floor-panel" hidden><p>فروشگاه‌های عمارت</p><nav id="floor-nav" aria-label="طبقات عمارت"></nav></div><button id="toggle-floors" class="glass-button" type="button" aria-expanded="false" aria-controls="floor-panel"><span aria-hidden="true">⌂</span><span id="floor-current">انتخاب فروشگاه</span><span aria-hidden="true" class="nav-chevron"></span></button></div><p id="hint">برای چرخاندن عمارت، بکشید</p><div id="product-hover" hidden></div><p id="status" class="sr-only" role="status"></p></main>
+<dialog id="product-dialog" class="product-dialog glass-tablet" aria-labelledby="product-name"><button id="close-product" class="close" type="button" aria-label="بستن محصول">×</button><button class="language-toggle" type="button" data-language-toggle lang="en" aria-label="Switch language to English">EN</button><div class="product-content"><section class="product-copy"><h2 id="product-name"></h2><div id="tablet-details">
+  <p class="tablet-volume"></p>
+  <div class="tablet-tabs" role="tablist" aria-label="اطلاعات محصول">
+    <button id="tablet-benefits" type="button" role="tab" aria-selected="true" aria-controls="tablet-panel-benefits">فواید</button>
+    <button id="tablet-use" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tablet-panel-use">نحوه مصرف</button>
+    <button id="tablet-reviews" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="tablet-panel-reviews">نظرات</button>
+  </div>
+  <div class="tablet-reading">
+    <section role="tabpanel" id="tablet-panel-benefits" aria-labelledby="tablet-benefits"><p id="tablet-benefit-copy"></p></section>
+    <section role="tabpanel" id="tablet-panel-use" aria-labelledby="tablet-use" hidden><p id="tablet-directions"></p></section>
+    <section role="tabpanel" id="tablet-panel-reviews" aria-labelledby="tablet-reviews" hidden>
+      <form id="tablet-review-form">
+        <label for="tablet-review-text">نظر شما دربارهٔ این محصول</label>
+        <textarea id="tablet-review-text" rows="2" maxlength="600"></textarea>
+        <div class="review-actions"><small>فقط روی این دستگاه</small><button type="submit">ذخیرهٔ نظر</button></div>
+        <span id="tablet-review-status" role="status"></span>
+      </form>
+    </section>
+    
+  </div>
+  <p class="tablet-price"><span>قیمت</span><span>هنوز اعلام نشده</span></p>
+</div><div class="buy-row"><div class="quantity"><button id="product-less" type="button" aria-label="کاهش تعداد">−</button><output id="product-quantity" aria-label="تعداد">۱</output><button id="product-more" type="button" aria-label="افزایش تعداد">+</button></div><button id="add-to-cart" class="primary" type="button">افزودن به سبد</button></div><p id="product-feedback" role="status"></p><button id="show-cart" type="button">مشاهدهٔ سبد خرید ←</button></section></div></dialog>
+<dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-title"><button id="close-cart" class="close" type="button" aria-label="بستن سبد خرید">×</button><button class="language-toggle" type="button" data-language-toggle lang="en" aria-label="Switch language to English">EN</button><div class="cart-content"><p class="eyebrow" lang="en">VIOLET DAY</p><h2 id="cart-title">سبد آزمایشی</h2><p id="cart-summary"></p><div id="cart-items"></div><div id="cart-footer"><p class="checkout-note">این سبد برای امتحان‌کردن انتخاب محصولات است.</p></div><button id="continue-shopping" type="button">ادامهٔ گردش در عمارت ←</button><p id="cart-status" class="sr-only" role="status"></p></div></dialog>
+<dialog id="viewer" aria-labelledby="viewer-title"><button id="close-viewer" class="close" type="button" aria-label="بستن">×</button><button class="language-toggle" type="button" data-language-toggle lang="en" aria-label="Switch language to English">EN</button><div class="viewer-content"><h2 id="viewer-title"></h2><img id="viewer-image" alt=""><p id="viewer-note"></p><nav id="viewer-nav" aria-label="تصاویر طبقات"></nav></div></dialog><noscript><p class="noscript">برای نمایش سه‌بعدی جاوااسکریپت را فعال کنید.</p></noscript></body></html>
+

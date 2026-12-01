@@ -1,0 +1,15 @@
+#walk-toggle {padding-inline:.8em;min-height:40px;font:inherit;font-size:.8rem;white-space:nowrap;pointer-events:auto}
+#walk-toggle[aria-pressed="true"] {outline:1px solid #67516c}
+#walk-pad {position:fixed;bottom:calc(77px + env(safe-area-inset-bottom));left:calc(17px + env(safe-area-inset-left));width:76px;height:76px;z-index:3;border:1px solid #746179;border-radius:50%;background:rgba(249,246,247,.88);color:#56475b;font:29px/1 sans-serif;touch-action:none;user-select:none;cursor:move}
+#walk-toggle[hidden],#walk-pad[hidden] {display:none}
+@media (hover:hover) and (pointer:fine) {#walk-pad {display:none}}
+@media(max-height:460px) {#walk-pad {bottom:58px;width:58px;height:58px}}
+@media(max-width:760px) {#walk-pad {bottom:calc(119px + env(safe-area-inset-bottom))}}
+#motion-look {white-space:nowrap;min-height:44px}
+#motion-look[aria-pressed="true"] {outline:1px solid #67516c}
+body:not([data-mode="inside"]) #motion-look, body:not(:has(#walk-toggle[aria-pressed="true"])) #motion-look {display:none}
+@media(max-width:550px) {
+  .portal-tour #walk-toggle, .portal-tour #motion-look {position:absolute;top:calc(100% + 9px);min-height:44px}
+  .portal-tour #walk-toggle {left:0}
+  .portal-tour #motion-look {left:115px}
+}

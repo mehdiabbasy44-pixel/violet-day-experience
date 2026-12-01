@@ -1,0 +1,27 @@
+* { box-sizing: border-box }
+:root { color-scheme: light; font-family: Tahoma, sans-serif; color: #281c30; background: #f8f3f8 }
+body { margin: 0 }
+main { width: min(1120px, 100%); min-height: 100svh; margin: auto; padding: clamp(24px, 6vw, 72px); display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(20px, 5vw, 70px) }
+.brand { display: inline-block; font: 24px Georgia, serif; text-transform: uppercase; letter-spacing: .14em; color: #704b7e }
+h1 { margin: 20px 0 0; font-size: clamp(28px, 4vw, 50px) }
+p { line-height: 1.85 }
+.volume { margin-top: 10px; color: #704b7e }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-block: 26px 0 }
+.camera-choice { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 100% }
+.info { min-width: 0 }
+.camera-choice select { width: min(100%, 16rem); min-width: 0; padding: 6px 9px; color: inherit; background: #fff; border: 1px solid #aa96b1; border-radius: 8px; font: inherit }
+a { color: #674475; text-underline-offset: .3em }
+button { cursor: pointer; border: 0; background: #4a2d56; border-radius: 999px; padding: 12px 19px; color: white; font: inherit }
+button:disabled { opacity: .6; cursor: default }
+:focus-visible { outline: 3px solid #aa69cc; outline-offset: 4px }
+.view { position: relative; overflow: hidden; min-width: 0; border-radius: 30px; background: radial-gradient(ellipse at 50% 40%, #fcf8ff, #daccdf) }
+model-viewer { width: 100%; height: clamp(310px, 65svh, 630px); --poster-color: transparent; display: block }
+.hint { color: #533d5e; text-align: center; margin: 0 0 14px; font-size: .86rem }
+.place { position: absolute; bottom: 12px; inset-inline-start: 12px }
+#scanner { position: fixed; inset: 0; isolation: isolate; overflow: hidden; background: #18121d; color: white }
+#feed { position: absolute; inset: 0; overflow: hidden }
+.scan-controls { position: absolute; z-index: 3; inset: max(14px, env(safe-area-inset-top)) 14px auto; display: flex; gap: 8px; align-items: flex-start }
+#status { margin: 0; background: rgb(26 18 31 / 90%); border-radius: 16px; padding: 10px 14px }
+[hidden] { display: none !important }
+@media (max-width: 720px) { main { grid-template-columns: minmax(0, 1fr); min-height: auto } model-viewer { height: min(400px, 49svh) } }
+

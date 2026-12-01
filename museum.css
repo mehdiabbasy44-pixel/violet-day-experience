@@ -1,0 +1,179 @@
+@font-face {
+  font-family: Museum Persian;
+  src: url('./assets/vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body { font-family: Museum Persian, Tahoma, sans-serif }
+#scanner { --inset: clamp(14px, 3.75vw, 36px); --paper: #fffbf6; --plum: #39273a }
+#scanner #feed { touch-action: none }
+#scanner:fullscreen, #scanner[data-mode="world"] { background: transparent }
+
+.museum-frame {
+  position: absolute;
+  inset: max(19px, env(safe-area-inset-top)) var(--inset) max(22px, env(safe-area-inset-bottom));
+  border: 1px solid #fff9;
+  border-bottom-color: #ddd1bf9c;
+  border-radius: 48% 48% 8px 8px / clamp(42px, 9svh, 85px) clamp(42px, 9svh, 85px) 8px 8px;
+  pointer-events: none;
+}
+.museum-heading {
+  position: absolute;
+  top: max(5.7svh, calc(env(safe-area-inset-top) + 22px));
+  inset-inline: max(64px, var(--inset));
+  text-align: center;
+  pointer-events: none;
+  color: #fffbf6;
+  text-shadow: 0 1px 3px #24172a99;
+}
+#scanner[data-contrast="dark"] .museum-heading { color: #3a253c; text-shadow: none }
+.museum-ornament { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 auto 8px; color: #ddc4af }
+#scanner[data-contrast="dark"] .museum-ornament { color: #927269 }
+.museum-ornament::before, .museum-ornament::after { content: ''; width: 24px; height: 1px; background: currentColor }
+.museum-ornament i { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid currentColor }
+.museum-wordmark { display: inline-block; font: 400 clamp(18px, 5.42vw, 37px) Georgia, serif; letter-spacing: .115em; text-transform: uppercase; white-space: nowrap }
+.museum-heading p { margin: 5px 0 0; font-size: clamp(11px, 2.71vw, 15px); line-height: 1.75; font-weight: 450 }
+.museum-close {
+  position: absolute;
+  top: max(4.9svh, calc(env(safe-area-inset-top) + 12px));
+  left: calc(var(--inset) + clamp(6px, 3.25vw, 16px));
+  width: clamp(32px, 7vw, 42px);
+  aspect-ratio: 1;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--plum);
+  border: 1px solid #84716580;
+  background: #fffcf59c;
+  backdrop-filter: blur(.65px);
+  font: 24px/1 Georgia, serif;
+}
+
+#scanner #status {
+  position: absolute;
+  top: max(15svh, calc(env(safe-area-inset-top) + 93px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(86%, 440px);
+  padding: 6px 12px;
+  border: 1px solid #fff5;
+  border-radius: 8px;
+  background: #23182975;
+  backdrop-filter: blur(1px);
+  color: var(--paper);
+  font-size: .79rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+}
+#status[data-quiet] { opacity: 0 }
+
+#trigger-name {
+  position: absolute;
+  direction: ltr;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff5fc;
+  text-shadow: 0 1px 3px #24172acc;
+  font: 600 clamp(9px, 2.1vw, 13px) Arial, sans-serif;
+  letter-spacing: .11em;
+  pointer-events: none;
+}
+#trigger-name[data-contrast="dark"] { color: #5a4058; text-shadow: 0 0 3px #fffaf1ae }
+#trigger-name i { width: 6px; height: 6px; border: 1px solid currentColor; transform: rotate(45deg) }
+
+#stage-actions {
+  position: absolute;
+  inset: auto var(--inset) max(34px, calc(env(safe-area-inset-bottom) + 20px));
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+#stage-actions button {
+  background: #fbf3ebd9;
+  border: 1px solid #fffc;
+  color: var(--plum);
+  border-radius: 8px 8px 4px 4px;
+  padding: 8px 13px;
+  min-height: 40px;
+  font-size: .8rem;
+  box-shadow: 0 4px 20px #0005;
+  pointer-events: auto;
+}
+
+#product-card {
+  position: absolute;
+  top: clamp(45%, 57.8svh, calc(100% - 194px - env(safe-area-inset-bottom)));
+  right: max(calc(var(--inset) + 14px), env(safe-area-inset-right));
+  width: clamp(155px, 48.33vw, 300px);
+  max-height: calc(44svh - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(22px, 6.46vw, 36px) clamp(11px, 3.54vw, 23px) clamp(14px, 3.96vw, 23px);
+  color: var(--paper);
+  background: linear-gradient(127deg, #fff8eb20, #eacfff0d 34%, #20172a20 60%, #18101f3d);
+  backdrop-filter: blur(.65px) saturate(.92) brightness(.83);
+  border: 1px solid #fff3eaa8;
+  border-radius: 48% 48% 3px 3px / 33px 33px 3px 3px;
+  box-shadow: inset 0 1px #fff8f4bd, inset 0 -1px 2px #ddc4f344, 0 13px 25px #0e08182b;
+  text-shadow: 0 1px 3px #201329c9;
+  scrollbar-width: thin;
+}
+#scanner[data-card-side="left"] #product-card { left: max(calc(var(--inset) + 14px), env(safe-area-inset-left)); right: auto }
+#product-card[data-bright] { backdrop-filter: blur(.65px) saturate(.92) brightness(.59) }
+#product-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #fff1e830;
+  border-top-color: #fff1e86e;
+  border-radius: 48% 48% 1px 1px / 29px 29px 1px 1px;
+  pointer-events: none;
+}
+#product-title { margin: 0; font-size: clamp(16px, 4.375vw, 27px); line-height: 1.55; font-weight: 560 }
+.product-meta { margin: 7px 0 11px; color: #f5e6f4; font-size: clamp(9px, 2.4vw, 14px); font-weight: 410; line-height: 1.7 }
+.museum-tabs { display: flex; align-items: end; gap: clamp(8px, 3.33vw, 16px); border-bottom: 1px solid #fff1f550; white-space: nowrap }
+.museum-tabs button {
+  position: relative;
+  padding: 4px 0 7px;
+  min-height: 33px;
+  background: none;
+  border-radius: 0;
+  color: #f1e4f6;
+  font-size: clamp(10px, 2.29vw, 13px);
+  font-weight: 500;
+  text-shadow: inherit;
+}
+.museum-tabs button[aria-selected="true"] { color: #fff; font-weight: 650 }
+.museum-tabs button[aria-selected="true"]::after { content: ''; height: 1px; background: #ffe5f7; box-shadow: 0 0 6px #f7d0f9; position: absolute; bottom: -1px; inset-inline: 0 }
+.museum-panels p { margin: 12px 0 0; color: #fff9f4; font-size: clamp(11px, 2.7vw, 15px); font-weight: 425; line-height: 1.85 }
+#interaction-hint {
+  position: absolute;
+  bottom: max(4.7svh, calc(env(safe-area-inset-bottom) + 17px));
+  left: calc(var(--inset) + clamp(6px, 3.5vw, 17px));
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff4ec;
+  font-size: clamp(10px, 2.5vw, 14px);
+  text-shadow: 0 1px 3px #1f1326;
+  pointer-events: none;
+}
+#interaction-hint span { width: 22px; height: 22px; border: 1px solid #f8e9d585; border-radius: 50%; display: grid; place-items: center; font: 16px/1 Georgia, serif }
+@media (min-width: 760px) {
+  #product-card { top: 50%; transform: translateY(-18%); right: max(52px, 5vw); max-height: 62svh }
+  #scanner[data-card-side="left"] #product-card { left: max(52px, 5vw) }
+  .museum-frame { border-top-left-radius: 36% 76px; border-top-right-radius: 36% 76px }
+}
+@media (max-height: 560px) {
+  #product-card { top: auto; bottom: 28px; transform: none; max-height: 55svh }
+  .museum-heading { top: max(13px, env(safe-area-inset-top)) }
+  #scanner #status { top: 73px }
+}
+
