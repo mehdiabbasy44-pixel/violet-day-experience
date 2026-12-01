@@ -519,7 +519,7 @@ export function createGlasshouse(scene,textures) {
   const shopWash=new T.PointLight('#ffd4a3',15,7,2);
   scene.add(shopWash);
   const productOccluders=s.batch();let meshes=0;house.traverse(o=>{if(o.isMesh&&!o.userData.pickOnly)meshes++;});
-  return {house,levelGroups,setLanguage:s.setLanguage,walkSurface:makeWalkSurface(obstacles),productTargets:decor.productTargets,productOccluders,createProductPreview:decor.createProductPreview,metrics:{floors:5,products:products.length,meshes,stairFlights:4,stepsPerFlight:20,vaults:3},setView(camera,id,inside,renderer,walking=false){if(inside&&id!==null)previousGardenFloor=id;
+  return {house,grove,levelGroups,setLanguage:s.setLanguage,walkSurface:makeWalkSurface(obstacles),productTargets:decor.productTargets,productOccluders,createProductPreview:decor.createProductPreview,metrics:{floors:5,products:products.length,meshes,stairFlights:4,stepsPerFlight:20,vaults:3},setView(camera,id,inside,renderer,walking=false){if(inside&&id!==null)previousGardenFloor=id;
     const depth=camera.position.z;
     const localFloor=previousGardenFloor;
     const nearRoom=localFloor!==null&&Math.abs(camera.position.y-(localFloor*H+1.48))<2.5;

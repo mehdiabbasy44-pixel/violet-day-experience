@@ -1,5 +1,5 @@
-export const openingWidth = .98;
-export const openingHeight = 2.12;
+const openingWidth = 1.68;
+const openingHeight = 2.30;
 
 export function trackCrossing() {
   let front, previous;

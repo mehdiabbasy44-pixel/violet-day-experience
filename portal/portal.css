@@ -1,83 +1,43 @@
-@font-face {
-  font-family: Vazirmatn;
-  src: url("../assets/vazirmatn.woff2") format("woff2");
-  font-display: swap;
+#hall-fallback {color:#674d6e;text-underline-offset:3px}
+#ar-hall {position:fixed;inset:0;pointer-events:none}
+#ar-hall:fullscreen,#ar-hall::backdrop {background:transparent}
+html:has(#ar-hall:not([hidden])), body:has(#ar-hall:not([hidden])) {background:transparent}
+body:has(#ar-hall:not([hidden])) .entry {visibility:hidden}
+#ar-hall button,#ar-hall select {pointer-events:auto;font:inherit}
+#hall-close {
+  position:absolute;inset:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto auto;
+  width:48px;height:48px;display:grid;place-items:center;border-radius:50%;
+  border:1px solid #fdf6fff0;background:#fffef3db;color:#352539;font-size:1.35rem!important;
 }
-:root {
-  font-family: Vazirmatn, system-ui, sans-serif;
-  color: #242025;
-  background: #fcfafc;
+.hall-actions {
+  position:absolute;inset:auto 1rem max(1.1rem,env(safe-area-inset-bottom)) 1rem;
+  display:grid;justify-items:center;gap:.65rem;text-align:center;
 }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; }
-button, a { font: inherit; }
-button:focus-visible, a:focus-visible { outline: 2px solid #906494; outline-offset: 4px; }
-.portal-panel {
-  min-height: 100svh;
-  position: relative;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 1rem;
-  padding: clamp(2.5rem,9vw,6rem) 1.25rem 3rem;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 24%, #f1e7f2, #fcfafc 57%);
+#ar-hall:has(#hall-indoor:not([hidden])) .hall-actions {bottom:calc(100px + env(safe-area-inset-bottom))}
+#hall-status {
+  color:#33273b;background:#fffefaed;border:1px solid #fff;border-radius:22px;
+  margin:0;padding:.65rem 1.05rem;max-width:30rem;font-size:.85rem;
 }
-.portal-back, #close-ar {
-  position: absolute;
-  inset: max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto auto;
-  border: 1px solid #68536e37;
-  border-radius: 50%;
-  background: #ffffffcf;
-  color: #252026;
-  text-decoration: none;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
+#hall-place {
+  min-height:48px;padding:.6rem 1.3rem;border-radius:24px;border:1px solid #584362;
+  background:#35243f;color:#fff;
 }
-.portal-panel h1 { font-size: clamp(2.1rem,6vw,4rem); margin: 0; line-height: 1.18; }
-.portal-wordmark { font: .9rem Georgia,serif; color: #654d6c; letter-spacing: .28em; margin: 0; }
-#portal-message { margin: 0 0 .4rem; max-width: 24rem; color: #5b5060; }
-#start-ar, #touch-tour, #place-door, #open-entrance, #cross-by-touch {
-  min-height: 48px;
-  min-width: 10rem;
-  border-radius: 100px;
-  display: inline-grid;
-  place-items: center;
-  border: 1px solid #59446148;
-  text-decoration: none;
-  padding: .6rem 1.3rem;
-  cursor: pointer;
+#hall-place:disabled {visibility:hidden}
+#hall-indoor {
+  position:absolute;inset:auto max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom))
+    max(1rem,env(safe-area-inset-left));display:flex;align-items:flex-end;gap:.6rem;
 }
-#touch-tour, #start-ar, #place-door, #open-entrance { color: white; background: #29222d; }
-#start-ar:not([hidden]) ~ #touch-tour { color: #352c3b; background: #ffffffb0; }
-#floor-card { color: #5c3965; text-underline-offset: 3px; }
-#ar-overlay { position: fixed; inset: 0; pointer-events: none; }
-#ar-overlay button, #ar-overlay a { pointer-events: auto; }
-#marker-feed { position: absolute; inset: 0; overflow: hidden; pointer-events: auto; touch-action: none; }
-#marker-feed video { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); }
-#marker-feed canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
-#close-ar, .ar-controls { z-index: 2; }
-.ar-controls {
-  position: absolute;
-  inset: auto 1rem max(1.25rem,env(safe-area-inset-bottom)) 1rem;
-  display: grid;
-  justify-items: center;
-  gap: .65rem;
-  text-align: center;
+#hall-indoor label {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#hall-floor {
+  min-width:125px;min-height:46px;padding:.35rem .75rem;
+  border:1px solid #9f89a6;background:#fcf7fa;color:#3d2c44;border-radius:15px;
 }
-#ar-status, #cross-by-touch {
-  background: #fffef4d9;
-  color: #251e29;
-  margin: 0;
-  border: 1px solid #ffffff8a;
-  border-radius: 24px;
-  padding: .65rem 1rem;
-  backdrop-filter: blur(7px);
+#hall-pad {
+  margin-inline-start:auto;display:grid;place-items:center;
+  width:74px;height:74px;touch-action:none;user-select:none;font-size:1.5rem!important;
+  border:1px solid #9f89a6;background:#fcf7f7e8;color:#3d2c44;border-radius:50%;
 }
-#place-door:disabled { visibility: hidden; }
-#ar-overlay:fullscreen, #ar-overlay::backdrop { background: transparent; }
-html:has(#ar-overlay:not([hidden])), body:has(#ar-overlay:not([hidden])) { background: transparent; }
-body:has(#ar-overlay:not([hidden])) .portal-panel { visibility: hidden; }
+@media(max-height:480px) {
+  #ar-hall:has(#hall-indoor:not([hidden])) .hall-actions {bottom:calc(75px + env(safe-area-inset-bottom))}
+  #hall-pad {width:58px;height:58px}
+}

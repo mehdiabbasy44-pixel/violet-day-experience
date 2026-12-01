@@ -2,6 +2,9 @@ const action = document.querySelector('#scan');
 const text = document.querySelector('#scan-text');
 const notice = document.querySelector('#entry-error');
 const fallback = document.querySelector('#entry-fallback');
+const hallButton = document.querySelector('#enter-hall');
+const hall = document.querySelector('#ar-hall');
+const hallFallback = document.querySelector('#hall-fallback');
 const caption = document.querySelector('#scan-caption');
 const selected = new URLSearchParams(location.search).get('product') === 'hydrasoft';
 const actionLabel = selected ? 'نمایش مدل' : 'اسکن QR محصول';
@@ -12,6 +15,7 @@ action.disabled = false;
 action.addEventListener('click', async () => {
   notice.hidden = true;
   fallback.hidden = true;
+  hallFallback.hidden = true;
   if (!navigator.mediaDevices?.getUserMedia) {
     notice.textContent = 'برای دسترسی به دوربین، لینک را در Safari یا Chrome باز کنید.';
     notice.hidden = false;
@@ -41,6 +45,47 @@ action.addEventListener('click', async () => {
   } finally {
     text.textContent = actionLabel;
     if (!stream || document.querySelector('#scanner').hidden) action.disabled = false;
+  }
+});
+
+hallButton.disabled = false;
+hallButton.addEventListener('click',async () => {
+  const showAlternative = message => {
+    notice.textContent = message;
+    notice.hidden = false;
+    hallFallback.hidden = false;
+  };
+  notice.hidden = fallback.hidden = hallFallback.hidden = true;
+  if (!navigator.xr) {
+    showAlternative('این مرورگر از تشخیص کف با WebXR پشتیبانی نمی‌کند. برای این تجربه از Chrome روی اندروید سازگار استفاده کن.');
+    return;
+  }
+  hallButton.disabled = true;
+  hall.hidden = false;
+  document.querySelector('#hall-place').hidden = false;
+  document.querySelector('#hall-place').disabled = true;
+  document.querySelector('#hall-indoor').hidden = true;
+  document.querySelector('#hall-status').textContent = 'در حال باز کردن دوربین…';
+  let session;
+  const restore = () => {
+    hall.hidden = true;
+    hallButton.disabled = false;
+    hallButton.focus();
+  };
+  try {
+    session = await navigator.xr.requestSession('immersive-ar',{
+      requiredFeatures:['hit-test','dom-overlay'],
+      domOverlay:{root:hall}
+    });
+    const {startHall} = await import('./portal/portal.mjs');
+    await startHall(session,hall,restore);
+  } catch (error) {
+    console.warn('Violet Day immersive session unavailable',error);
+    await session?.end().catch(() => {});
+    restore();
+    showAlternative(error.name === 'NotAllowedError' ?
+      'دسترسی دوربین فعال نشد. مجوز را بررسی کن و دوباره «عمارت» را بزن.' :
+      'این دستگاه ورود با دوربین و تشخیص کف را پشتیبانی نمی‌کند.');
   }
 });
 

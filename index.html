@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta name="robots" content="noindex,nofollow">
-<meta charset="utf-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>آرشیدا | محصول و عمارت</title>
   <meta name="theme-color" content="#ffffff">
@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="museum.css">
   <link rel="stylesheet" href="entry.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/renderers/CSS3DRenderer.js":"./vendor/CSS3DRenderer.js"}}</script>
+  <link rel="stylesheet" href="portal/portal.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/renderers/CSS3DRenderer.js":"./vendor/CSS3DRenderer.js"},"scopes":{"./portal/":{"three":"./glasshouse/vendor/three.module.js"},"./glasshouse/":{"three":"./glasshouse/vendor/three.module.js"}}}</script>
   <script type="module" src="launch.mjs"></script>
 </head>
 <body>
@@ -26,18 +27,37 @@
           <span class="choice-copy"><strong id="scan-text">اسکن QR محصول</strong><small id="scan-caption">انتخاب محصول با دوربین</small></span>
           <span aria-hidden="true">←</span>
         </button>
-        <a class="home-choice hall-choice" href="portal/">
+        <button id="enter-hall" class="home-choice hall-choice" type="button" disabled>
           <span class="choice-symbol portal-symbol" aria-hidden="true"></span>
-          <span class="choice-copy"><strong>ورود به عمارت ویولت دی</strong><small>از درگاه وارد شو و طبقات را بگرد</small></span>
+          <span class="choice-copy"><strong>عمارت</strong><small>ورود به عمارت ویولت دی با دوربین</small></span>
           <span aria-hidden="true">←</span>
-        </a>
+        </button>
       </div>
     </div>
     <footer class="entry-footer">
       <p id="entry-error" role="status" hidden></p>
       <a id="entry-fallback" href="view/?mode=3d" hidden>نمایش مدل سه‌بعدی</a>
+      <a id="hall-fallback" href="glasshouse/?tour=entrance#floor=0/inside" hidden>گردش سه‌بعدی بدون دوربین</a>
     </footer>
   </main>
+  <section id="ar-hall" aria-label="عمارت ویولت دی در واقعیت افزوده" hidden>
+    <button id="hall-close" type="button" aria-label="خروج از عمارت">×</button>
+    <div class="hall-actions">
+      <p id="hall-status" role="status"></p>
+      <button id="hall-place" type="button" disabled>تایید جای عمارت</button>
+    </div>
+    <div id="hall-indoor" hidden>
+      <label for="hall-floor">طبقه</label>
+      <select id="hall-floor">
+        <option value="0">همکف</option>
+        <option value="1">طبقه اول</option>
+        <option value="2">طبقه دوم</option>
+        <option value="3">طبقه سوم</option>
+        <option value="4">طبقه چهارم</option>
+      </select>
+      <button id="hall-pad" type="button" dir="ltr" aria-label="کنترل حرکت">✥</button>
+    </div>
+  </section>
   <section id="scanner" class="experience" aria-label="واقعیت افزوده ویولت دی" hidden>
     <div id="feed"></div>
     <div class="museum-frame" aria-hidden="true"></div>
