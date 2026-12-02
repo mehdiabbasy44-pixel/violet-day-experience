@@ -156,7 +156,8 @@ function sculptTree(s,parent,mat,leafFallback=false){
   }
 }
 
-export function installBonsaiDisplays(p,s,occupy,bottle,tourceTree){
+export function installBonsaiDisplays(p,s,occupy,bottle,tourceTree,deferTree=false){
+  let completeTree;
   const mat=finishes(s,tourceTree);
   function pedestal(id,z,height,radius,scale){
     const x=-.85;
@@ -188,18 +189,22 @@ export function installBonsaiDisplays(p,s,occupy,bottle,tourceTree){
       s.oval(planter,px,h,pz,.038+random()*.065,.005+random()*.013,.033+random()*.062,mat.moss);
     }
     const roots=s.group(planter,0,.185,0);
-    if(left && tourceTree){
-      const original=tourceTree.clone(true);
-      original.scale.setScalar(.0298);
-      original.rotation.y=1.48;
-      original.position.x=-.115;
-      original.rotation.order='ZYX';
-      original.rotation.z=.22;
-      original.traverse(part=>{if(part.isMesh){part.castShadow=true;part.receiveShadow=true;}});
-      roots.add(original);
+    if(left && (tourceTree||deferTree)){
+      completeTree=(tree)=>{
+        if(!tree){sculptTree(s,roots,mat,true);return;}
+        const original=tree.clone(true);
+        original.scale.setScalar(.0298);
+        original.rotation.y=1.48;
+        original.position.x=-.115;
+        original.rotation.order='ZYX';
+        original.rotation.z=.22;
+        original.traverse(part=>{if(part.isMesh){part.castShadow=true;part.receiveShadow=true;}});
+        roots.add(original);
+      };
+      if(tourceTree) completeTree(tourceTree);
     }else{
       sculptTree(s,roots,mat,left);
     }
   }
+  return completeTree;
 }
-

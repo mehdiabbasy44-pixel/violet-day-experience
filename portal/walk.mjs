@@ -11,7 +11,7 @@ export function createHallWalk(surface,entrance) {
     return undefined;
   }
   function start(eye) {
-    player = standOn(0,[[entrance.x,2.57],[entrance.x,2.27],[-1,1.34]]);
+    player = standOn(0,[[entrance.x+eye.x,Math.min(2.60,entrance.z+eye.z)],[entrance.x,2.57],[entrance.x,2.27],[-1,1.34]]);
     previous = eye.clone();
     return Boolean(player);
   }

@@ -49,54 +49,70 @@ action.addEventListener('click', async () => {
   }
 });
 
-if (hallQuickLook.relList.supports('ar')) {
-  hallButton.hidden = true;
-  hallQuickLook.hidden = false;
-  hallQuickLook.addEventListener('click',() => {
-    notice.hidden = fallback.hidden = true;
-    hallFallback.textContent = 'گردش تعاملی در طبقات';
-    hallFallback.hidden = false;
-  });
-} else {
-  hallButton.disabled = false;
-}
-hallButton.addEventListener('click',async () => {
-  const showAlternative = message => {
-    notice.textContent = message;
-    notice.hidden = false;
-    hallFallback.hidden = false;
-  };
-  notice.hidden = fallback.hidden = hallFallback.hidden = true;
-  if (!navigator.xr) {
-    showAlternative('این مرورگر از تشخیص کف با WebXR پشتیبانی نمی‌کند. برای این تجربه از Chrome روی اندروید سازگار استفاده کن.');
-    return;
-  }
-  hallButton.disabled = true;
-  hall.hidden = false;
-  document.querySelector('#hall-place').hidden = false;
-  document.querySelector('#hall-place').disabled = true;
-  document.querySelector('#hall-indoor').hidden = true;
-  document.querySelector('#hall-status').textContent = 'در حال باز کردن دوربین…';
+const nativeModel=hallQuickLook.relList.supports('ar');
+hallButton.disabled=false;
+let activeVisit;
+hallButton.addEventListener('click',async()=>{
+  if(activeVisit) return;
+  const visit=new AbortController();
+  activeVisit=visit;
+  const {signal}=visit;
   let session;
-  const restore = () => {
-    hall.hidden = true;
-    hallButton.disabled = false;
+  const restore=()=>{
+    if(activeVisit!==visit) return;
+    activeVisit=undefined;
+    visit.abort();
+    hall.hidden=true;
+    hallButton.disabled=false;
     hallButton.focus();
+    hallQuickLook.hidden=!nativeModel;
+    hallFallback.hidden=false;
   };
-  try {
-    session = await navigator.xr.requestSession('immersive-ar',{
-      requiredFeatures:['hit-test','dom-overlay'],
-      domOverlay:{root:hall}
-    });
-    const {startHall} = await import('./portal/portal.mjs');
-    await startHall(session,hall,restore);
-  } catch (error) {
-    console.warn('Violet Day immersive session unavailable',error);
-    await session?.end().catch(() => {});
+  const close=()=>{
+    if(session) session.end().catch(()=>{});
     restore();
-    showAlternative(error.name === 'NotAllowedError' ?
-      'دسترسی دوربین فعال نشد. مجوز را بررسی کن و دوباره «عمارت» را بزن.' :
-      'این دستگاه ورود با دوربین و تشخیص کف را پشتیبانی نمی‌کند.');
-  }
+  };
+  const fail=error=>{
+    if(activeVisit!==visit) return;
+    close();
+    notice.textContent=error?.name==='NotAllowedError' ?
+      'برای قدم زدن، اجازه دوربین و حرکت گوشی را فعال کن.' :
+      (nativeModel?'ردیابی اتاق شروع نشد. دوباره امتحان کن یا نمایش عمارت در محیط را بزن.':'ورود با دوربین روی این مرورگر در دسترس نیست. گردش عمارت را می‌توانی باز کنی.');
+    notice.hidden=hallFallback.hidden=false;
+    hallQuickLook.hidden=!nativeModel;
+    console.warn('Violet Day room tracking',error);
+  };
+  hallButton.disabled=true;
+  notice.hidden=fallback.hidden=hallFallback.hidden=hallQuickLook.hidden=true;
+  hall.hidden=false;
+  document.querySelector('#hall-place').hidden=false;
+  document.querySelector('#hall-place').disabled=true;
+  document.querySelector('#hall-indoor').hidden=true;
+  document.querySelector('#hall-status').textContent='در حال آماده کردن دوربین برای تشخیص کف…';
+  document.querySelector('#hall-close').addEventListener('click',close,{signal});
+  window.addEventListener('pagehide',close,{signal});
+  try{
+    if(nativeModel){
+      const sensors=[globalThis.DeviceMotionEvent,globalThis.DeviceOrientationEvent];
+      const grants=await Promise.all(sensors.filter(sensor=>sensor?.requestPermission)
+        .map(sensor=>sensor.requestPermission()));
+      if(grants.some(result=>result!=='granted')){
+        throw new DOMException('motion permission','NotAllowedError');
+      }
+      signal.throwIfAborted();
+      const {startRoomTracking}=await import('./portal/room-tracking.mjs');
+      signal.throwIfAborted();
+      await startRoomTracking(hall,signal,fail);
+    } else {
+      if(!navigator.xr) throw new Error('WebXR unavailable');
+      session=await navigator.xr.requestSession('immersive-ar',{
+        requiredFeatures:['hit-test','dom-overlay'],domOverlay:{root:hall}
+      });
+      if(signal.aborted){await session.end();return;}
+      session.addEventListener('end',restore,{once:true});
+      const {startHall}=await import('./portal/portal.mjs');
+      signal.throwIfAborted();
+      await startHall(session,hall,restore);
+    }
+  }catch(error){fail(error);}
 });
-

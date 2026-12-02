@@ -222,6 +222,12 @@ export function fitBoutiques(s,textures,footprint,mirror) {
       }
       sheet.computeVertexNormals();mesh(g,sheet,labels[i],0,center,0);
     }
+    // Mark the authored closure before the invisible picking mesh is attached.
+    const closures=g.children.slice(1,-1);
+    for(const part of closures) part.userData.closure=true;
+    if(kind==='square'||kind==='pump'){
+      for(const part of closures.slice(1)) part.userData.pumpHead=true;
+    }
     const pick=registerBottle(g,i);
     shade(p,x,y+.002,z,(jar?.35:flat?.26:.24)*k,(jar?.29:flat?.20:.22)*k);
     return pick;
@@ -393,7 +399,7 @@ export function fitBoutiques(s,textures,footprint,mirror) {
       bouquet(p,-1.90,h,-.91,.38);
       chair(p,-2.95,-.62,-.96);chair(p,1.14,-.96,1.22);urn(p,-3.85,-.01,-1.9,.95);tree(p,2.06,0,-2.23,.75);
     }else if(i===2){
-      installBonsaiDisplays(p,s,occupy,bottle,textures.bonsaiTree);
+      textures.completeBonsai=installBonsaiDisplays(p,s,occupy,bottle,textures.bonsaiTree,textures.deferTree);
     }else if(i===3){vanity(p);fittings(p,3,-3.88,-2.60,1.11,2.53);const h=washDisplay(p,-1.47,-.32);bottle(p,5,-1.78,h,-.21,1.23).userData.tableDisplay=true;bottle(p,6,-1.16,h,-.21,1.23).userData.tableDisplay=true;chair(p,-3.18,-.21,-.74);
       const seat=group(p,1.32,0,-1.45);seat.rotation.y=-.68;occupy(1.32,-1.45,.76,.32,-.68,true);shade(seat,0,-.009,0,1.72,.86);for(const dx of [-.58,.58])for(const dz of [-.18,.18])cyl(seat,dx,.09,dz,.026,.18,m.brass);round(seat,0,.255,0,1.48,.18,.58,.07,smokedOak);round(seat,0,.415,0,1.45,.17,.58,.08,m.lilac);round(seat,0,.68,-.21,1.44,.52,.19,.09,m.lilac);for(const dx of [-.69,.69])round(seat,dx,.58,-.01,.16,.32,.56,.07,m.lilac);
     }else{
@@ -403,4 +409,3 @@ export function fitBoutiques(s,textures,footprint,mirror) {
   }
   return {flowers,climber,bloomSpray,fronds,fern,hydrangea,urn,tree,bouquet,sconce,furnish,productTargets,createProductPreview:id=>previewModels.get(id)?.clone(true)??null};
 }
-

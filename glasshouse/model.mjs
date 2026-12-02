@@ -7,7 +7,7 @@ import {makeWalkSurface,stair,landingZ} from './walk-surfaces.mjs';
 import {fitBoutiques} from './boutiques.mjs';
 import {buildFloorTwoRill} from './floor-two-rill.mjs';
 
-export function createGlasshouse(scene,textures) {
+export function createGlasshouse(scene,textures,{movableDisplays=false}={}) {
   const house=new T.Group();scene.add(house);
   const levelGroups=floors.map(f=>{const g=new T.Group();g.userData.floor=f.id;house.add(g);return g;});
   const s=makeStudio(house,levelGroups),{m,std,mesh,group,box,round,oval,cyl,lathe,bar,line,archRim,pierced,lettering,shade,rand}=s;
@@ -518,8 +518,18 @@ export function createGlasshouse(scene,textures) {
   entranceLight.position.set(-2.95,2.13,2.60);scene.add(entranceLight);
   const shopWash=new T.PointLight('#ffd4a3',15,7,2);
   scene.add(shopWash);
+  const movableTargets=[];
+  if(movableDisplays){
+    for(const product of products){
+      const targets=decor.productTargets.filter(p=>p.userData.productId===product.id);
+      const pick=targets.find(p=>p.userData.tableDisplay)??targets[0];
+      if(!pick) continue;
+      movableTargets.push(pick);
+      pick.parent.children.forEach(part=>{part.userData.dynamic=true;});
+    }
+  }
   const productOccluders=s.batch();let meshes=0;house.traverse(o=>{if(o.isMesh&&!o.userData.pickOnly)meshes++;});
-  return {house,grove,levelGroups,setLanguage:s.setLanguage,walkSurface:makeWalkSurface(obstacles),productTargets:decor.productTargets,productOccluders,createProductPreview:decor.createProductPreview,metrics:{floors:5,products:products.length,meshes,stairFlights:4,stepsPerFlight:20,vaults:3},setView(camera,id,inside,renderer,walking=false){if(inside&&id!==null)previousGardenFloor=id;
+  return {house,grove,levelGroups,movableTargets,setLanguage:s.setLanguage,walkSurface:makeWalkSurface(obstacles),productTargets:decor.productTargets,productOccluders,createProductPreview:decor.createProductPreview,metrics:{floors:5,products:products.length,meshes,stairFlights:4,stepsPerFlight:20,vaults:3},setView(camera,id,inside,renderer,walking=false){if(inside&&id!==null)previousGardenFloor=id;
     const depth=camera.position.z;
     const localFloor=previousGardenFloor;
     const nearRoom=localFloor!==null&&Math.abs(camera.position.y-(localFloor*H+1.48))<2.5;
@@ -549,5 +559,3 @@ export function createGlasshouse(scene,textures) {
     mirror.update(camera,renderer,inside&&id===3&&camera.position.x<2.45);
     reflectPond(camera,renderer,grove.visible&&id===2);},animate(t){clock.value=t;}};
 }
-
-

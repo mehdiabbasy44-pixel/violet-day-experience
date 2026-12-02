@@ -1,3 +1,5 @@
+import {loadBonsaiTree} from '../glasshouse/water-room-bonsai.mjs';
+import {createFormation} from './formation.mjs';
 import * as T from 'three';
 import {createGlasshouse} from '../glasshouse/model.mjs';
 import {loadGlasshouseAssets} from '../glasshouse/scene-assets.mjs';
@@ -5,9 +7,9 @@ import {loadGlasshouseAssets} from '../glasshouse/scene-assets.mjs';
 export const entrance = new T.Vector3(-2.95,0,3.14);
 
 export async function makeExhibit(renderer) {
-  const assets = await loadGlasshouseAssets(renderer);
+  const assets = await loadGlasshouseAssets(renderer,{deferTree:true});
   const source = new T.Scene();
-  const {house,grove,levelGroups,walkSurface,animate} = createGlasshouse(source,assets);
+  const {house,grove,levelGroups,walkSurface,animate,movableTargets} = createGlasshouse(source,assets,{movableDisplays:true});
   const anchor = new T.Group();
   const offset = new T.Group();
   anchor.add(offset);
@@ -31,42 +33,46 @@ export async function makeExhibit(renderer) {
   dome.renderOrder = -1000;
   dome.visible = false;
   anchor.add(dome);
-  const count = 240, points = new T.Float32BufferAttribute(new Float32Array(count*3),3);
-  const sparks = new T.Points(new T.BufferGeometry().setAttribute('position',points),new T.PointsMaterial({
-    color:0xffffff,size:.034,transparent:true,depthWrite:false,blending:T.AdditiveBlending
-  }));
-  sparks.frustumCulled = false;
-  anchor.add(sparks);
-
+  const formation = createFormation(house,anchor,renderer);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let started;
+  let started, complete=false,disposed=false,treeRequested=false;
   function place(now) {
     started=now;
+    complete=false;
+    offset.position.set(0,0,0);
+    grove.visible=dome.visible=sill.visible=false;
+    formation.begin();
     levelGroups.forEach(level=>level.visible=false);
     anchor.visible=true;
   }
   function update(now) {
-    const t = reduced ? 1 : T.MathUtils.clamp((now-started)/1450,0,1);
-    levelGroups.forEach((level,index)=>{level.visible=t>=.12+index*.14;});
-    sill.visible=t>=.68 && !dome.visible;
-    sparks.visible=t<1;
-    sparks.material.opacity=Math.sin(t*Math.PI) * .85;
-    if (sparks.visible) {
-      for (let i=0;i<count;i++) {
-        const angle=i*2.399963+t;
-        const spread=T.MathUtils.lerp(.35,2.45,t);
-        points.setXYZ(i,Math.cos(angle)*spread+1.5, .03+((i*19)%count)/count*7*t,
-          Math.sin(angle)*spread-1);
+    if(!complete){
+      const t = reduced ? 1 : T.MathUtils.clamp((now-started)/3800,0,1);
+      levelGroups.forEach((level,index)=>{level.visible=t*17.3>=index*3.05-.12;});
+      formation.update(t);
+      sill.visible=t>.1 && !dome.visible;
+      complete=t===1;
+      if(complete && !treeRequested){
+        treeRequested=true;
+        loadBonsaiTree().then(tree=>{
+          if(!disposed) assets.completeBonsai?.(tree);
+          else tree?.traverse(part=>{
+            part.geometry?.dispose();
+            if(part.material){part.material.map?.dispose();part.material.dispose();}
+          });
+        });
       }
-      points.needsUpdate=true;
     }
     animate(now/1000);
-    return t===1;
+    return complete;
   }
   function indoors() {
+    formation.finishEntry();
+    sill.visible=false;
     dome.visible=grove.visible=true;
   }
   function dispose() {
+    disposed=true;
     const resources = new Set([assets.plants,assets.blossoms,assets.woodland,...assets.labels]);
     const collect = object => {
       if (object.geometry) resources.add(object.geometry);
@@ -79,5 +85,5 @@ export async function makeExhibit(renderer) {
     anchor.traverse(collect);
     resources.forEach(resource=>resource.dispose());
   }
-  return {anchor,offset,walkSurface,place,update,indoors,dispose};
+  return {anchor,offset,house,movableTargets,walkSurface,place,update,indoors,dispose};
 }

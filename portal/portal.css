@@ -4,6 +4,7 @@
 html:has(#ar-hall:not([hidden])), body:has(#ar-hall:not([hidden])) {background:transparent}
 body:has(#ar-hall:not([hidden])) .entry {visibility:hidden}
 #ar-hall button,#ar-hall select {pointer-events:auto;font:inherit}
+#hall-replace {position:absolute;inset:max(1rem,env(safe-area-inset-top)) auto auto max(1rem,env(safe-area-inset-left));min-height:44px;padding:6px 13px;background:#fff9efeb;color:#4a364e;border:1px solid #d1bfcf;border-radius:22px}
 #hall-close {
   position:absolute;inset:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) auto auto;
   width:48px;height:48px;display:grid;place-items:center;border-radius:50%;
@@ -41,3 +42,9 @@ body:has(#ar-hall:not([hidden])) .entry {visibility:hidden}
   #ar-hall:has(#hall-indoor:not([hidden])) .hall-actions {bottom:calc(75px + env(safe-area-inset-bottom))}
   #hall-pad {width:58px;height:58px}
 }
+
+#hall-products {position:absolute;bottom:calc(100% + 48px);inset-inline:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#hall-products[hidden],#hall-products button[hidden] {display:none}
+#hall-products button {color:#392842;background:#fff9f0eb;border:1px solid #ae96ad;border-radius:18px;min-height:44px;padding:7px 13px}
+.hall-camera {position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#enter-hall-quicklook {color:#674d6e;text-underline-offset:3px}

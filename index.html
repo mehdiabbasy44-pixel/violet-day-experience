@@ -2,6 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta name="robots" content="noindex,nofollow">
+  <!-- Room tracking uses 8th Wall by Niantic Spatial, Inc. Copyright © 2026. License and warranty disclaimer: vendor/8thwall/LICENSE -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>آرشیدا | محصول و عمارت</title>
@@ -16,40 +17,48 @@
 </head>
 <body>
   <main class="entry">
-    <header class="entry-brand">
-      <img class="entry-logo" src="assets/arshida-v06.svg" alt="آرشیدا" width="132" height="28">
+    <header>
+      <img src="assets/arshida-v06.svg" alt="آرشیدا" width="110" height="23">
+      <span class="word" dir="ltr" lang="en">Violet Day</span>
     </header>
-    <div class="entry-body">
-      <h1 id="home-title">دنیای آرشیدا</h1>
-      <div class="home-choices">
-        <button id="scan" class="home-choice product-choice" type="button" disabled>
-          <span class="choice-symbol" aria-hidden="true">▦</span>
-          <span class="choice-copy"><strong id="scan-text">اسکن QR محصول</strong><small id="scan-caption">انتخاب محصول با دوربین</small></span>
-          <span aria-hidden="true">←</span>
-        </button>
-        <button id="enter-hall" class="home-choice hall-choice" type="button" disabled>
-          <span class="choice-symbol portal-symbol" aria-hidden="true"></span>
-          <span class="choice-copy"><strong>عمارت</strong><small>ورود به عمارت ویولت دی با دوربین</small></span>
-          <span aria-hidden="true">←</span>
-        </button>
-        <a id="enter-hall-quicklook" class="home-choice hall-choice" rel="ar"
-          href="assets/violet-day-glasshouse.usdz#allowsContentScaling=0" hidden>
-          <img class="hall-quicklook-image" alt=""
-            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
-          <span class="choice-symbol portal-symbol" aria-hidden="true"></span>
-          <span class="choice-copy"><strong>عمارت</strong><small>نمایش عمارت ویولت دی با دوربین</small></span>
-          <span aria-hidden="true">←</span>
-        </a>
+    <section aria-labelledby="home-title">
+      <div class="hero" aria-hidden="true">
+        <i class="arch" style="--i:0"></i>
+        <i class="arch" style="--i:1"></i>
+        <i class="arch" style="--i:2"></i>
+        <i class="arch" style="--i:3"></i>
+        <i class="arch" style="--i:4"></i>
+        <i class="arch" style="--i:5"></i>
+        <i class="arch" style="--i:6"></i>
+        <i class="arch" style="--i:7"></i>
+        <i class="arch" style="--i:8"></i>
+        <i class="arch" style="--i:9"></i>
       </div>
-    </div>
+      <div>
+        <h1 id="home-title">دنیای ویولت دی</h1>
+        <p>از روی محصول شروع کن یا وارد عمارت شو.</p>
+        <button id="scan" class="choice home-choice" type="button" disabled>
+          <span class="lead" aria-hidden="true"><i class="qr"><i></i></i></span>
+          <span class="copy"><strong id="scan-text">اسکن <bdi dir="ltr">QR</bdi> محصول</strong><small id="scan-caption">کد روی محصول را با دوربین بخوان</small></span>
+          <span class="arr" aria-hidden="true">←</span>
+        </button>
+        <button id="enter-hall" class="choice home-choice" type="button" disabled>
+          <span class="lead" aria-hidden="true"><i class="portal"></i></span>
+          <span class="copy"><strong>عمارت</strong><small>با گوشی در دست، وارد عمارت شو</small></span>
+          <span class="arr" aria-hidden="true">←</span>
+        </button>
+      </div>
+    </section>
     <footer class="entry-footer">
       <p id="entry-error" role="status" hidden></p>
       <a id="entry-fallback" href="view/?mode=3d" hidden>نمایش مدل سه‌بعدی</a>
       <a id="hall-fallback" href="glasshouse/?tour=entrance#floor=0/inside" hidden>گردش سه‌بعدی بدون دوربین</a>
+      <a id="enter-hall-quicklook" rel="ar" href="assets/violet-day-glasshouse.usdz#allowsContentScaling=0" hidden><img class="hall-quicklook-image" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">نمایش عمارت در محیط با آیفون</a>
     </footer>
   </main>
   <section id="ar-hall" aria-label="عمارت ویولت دی در واقعیت افزوده" hidden>
     <button id="hall-close" type="button" aria-label="خروج از عمارت">×</button>
+    <button id="hall-replace" type="button" hidden>انتخاب دوباره کف</button>
     <div class="hall-actions">
       <p id="hall-status" role="status"></p>
       <button id="hall-place" type="button" disabled>تایید جای عمارت</button>
@@ -63,6 +72,11 @@
         <option value="3">طبقه سوم</option>
         <option value="4">طبقه چهارم</option>
       </select>
+      <div id="hall-products" hidden>
+        <button type="button" data-lift>برداشتن محصول</button>
+        <button type="button" data-lid hidden>باز کردن در</button>
+        <button type="button" data-pump hidden>فشار پمپ</button>
+      </div>
       <button id="hall-pad" type="button" dir="ltr" aria-label="کنترل حرکت">✥</button>
     </div>
   </section>
@@ -101,4 +115,3 @@
   </section>
 </body>
 </html>
-
